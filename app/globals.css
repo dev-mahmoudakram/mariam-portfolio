@@ -1,0 +1,103 @@
+@import "tailwindcss";
+
+@theme {
+  /* Brand scale — supplied by the client. Monochromatic on purpose: no
+     red, no secondary hue; distinction between UI states comes from
+     value (light/dark), not from introducing a second color. */
+  --color-brand-50: #e3f2fd;
+  --color-brand-100: #bbdefb;
+  --color-brand-200: #90caf9;
+  --color-brand-300: #64b5f6;
+  --color-brand-400: #42a5f5;
+  --color-brand-500: #2196f3;
+  --color-brand-600: #1e88e5;
+  --color-brand-700: #1976d2;
+  --color-brand-800: #1565c0;
+  --color-brand-900: #0d47a1;
+  --color-brand-950: #082e6b;
+
+  /* Neutrals — navy-tinted, not gray, so they read as part of the same
+     family as the brand scale. Contrast-checked against their intended
+     backgrounds (WCAG AA, 4.5:1 for text): ink 17.7:1, ink-soft 7.5:1
+     on white / 6.6:1 on brand-50. */
+  --color-canvas: #ffffff;
+  --color-surface: #e3f2fd;
+  --color-surface-raised: #ffffff;
+  --color-line: #d7e8fb;
+  --color-ink: #0a1929;
+  --color-ink-soft: #3e5771;
+
+  --font-display: var(--display-raw), "Arial Narrow", sans-serif;
+  --font-body: var(--body-raw), system-ui, sans-serif;
+  --font-mono: var(--mono-raw), ui-monospace, "SFMono-Regular", monospace;
+}
+
+@layer base {
+  * {
+    border-color: var(--color-line);
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+    font-family: var(--font-body);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-brand-700);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+@layer utilities {
+  /* Premium surface treatments — used deliberately, not on every element. */
+  .gradient-cta {
+    background-image: linear-gradient(135deg, var(--color-brand-700), var(--color-brand-900));
+  }
+
+  .gradient-band {
+    background-image: linear-gradient(160deg, var(--color-brand-800), var(--color-brand-950));
+  }
+
+  .gradient-text {
+    background-image: linear-gradient(100deg, var(--color-brand-600), var(--color-brand-900));
+    background-clip: text;
+    color: transparent;
+  }
+
+  .gradient-logo {
+    background-image: linear-gradient(100deg, var(--color-brand-500), var(--color-ink) 85%);
+    background-clip: text;
+    color: transparent;
+  }
+
+  .gradient-hero-glow {
+    background-image:
+      radial-gradient(ellipse 70% 55% at 82% -10%, color-mix(in srgb, var(--color-brand-300) 40%, transparent), transparent),
+      radial-gradient(ellipse 60% 50% at -10% 25%, color-mix(in srgb, var(--color-brand-200) 45%, transparent), transparent);
+  }
+
+  .gradient-rail {
+    background-image: linear-gradient(180deg, var(--color-brand-300), var(--color-brand-900));
+  }
+}
