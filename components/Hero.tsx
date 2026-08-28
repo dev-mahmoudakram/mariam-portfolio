@@ -92,7 +92,7 @@ export function Hero() {
             </a>
             <a
               data-hero-cta
-              href="#experience"
+              href="#work"
               className="inline-flex min-h-11 items-center justify-center rounded-full border border-line px-5 text-sm font-medium text-ink transition-colors hover:border-brand-600 hover:text-brand-700"
             >
               See the work

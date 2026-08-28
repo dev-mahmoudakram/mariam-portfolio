@@ -15,6 +15,12 @@ export interface SkillGroup {
   skills: string[];
 }
 
+export interface WorkEntry {
+  brand: string;
+  category: string;
+  description: string;
+}
+
 export const profile = {
   identity: {
     name: "Mariam Basel",
@@ -72,6 +78,42 @@ export const profile = {
       ],
     },
   ] satisfies ExperienceEntry[],
+
+  selectedWork: [
+    {
+      brand: "Zain",
+      category: "Café Opening Campaign",
+      description:
+        "Wrote the launch content plan for a new coffee shop in Muqattam — a teaser post, a 6-second sound-led video concept, and the tagline that carried the opening.",
+    },
+    {
+      brand: "ATA",
+      category: "Rebranding",
+      description: "Content, brand communication, and social media work supporting a home-appliance rebrand.",
+    },
+    {
+      brand: "Zaynara",
+      category: "Social Media",
+      description: "Recipe-led Instagram content for a natural olive oil brand.",
+    },
+    {
+      brand: "CompactSoft",
+      category: "Social Media",
+      description: "Arabic social content explaining an ERP system to small and mid-sized businesses.",
+    },
+    {
+      brand: "Holmes Burgers",
+      category: "Social Media",
+      description: "Fast-food social content and delivery promotion.",
+    },
+    {
+      brand: "Waves Audio",
+      category: "Social Media",
+      description: "Content coverage for an audio brand's studio sessions and live shoots.",
+    },
+  ] satisfies WorkEntry[],
+
+  alsoWorkedWith: ["EduKido", "EK Store"],
 
   skillGroups: [
     {
